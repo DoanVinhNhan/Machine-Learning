@@ -1,0 +1,18 @@
+**Mục tiêu của thuật toán:**
+Mục tiêu chính của Huber Regression là cung cấp một phương pháp hồi quy mạnh mẽ (robust) hơn so với Hồi quy Bình phương Tối thiểu Thông thường (Ordinary Least Squares - OLS) khi dữ liệu chứa các điểm ngoại lai (outliers). OLS rất nhạy cảm với các điểm ngoại lai vì nó cố gắng tối thiểu hóa tổng bình phương các sai số, khiến cho các sai số lớn từ điểm ngoại lai có ảnh hưởng rất lớn. Huber Regression tìm cách giảm thiểu ảnh hưởng này, tạo ra một mô hình dự đoán đáng tin cậy hơn trong môi trường dữ liệu nhiễu.
+
+**Cơ chế hoạt động của thuật toán (bằng ngôn ngữ tự nhiên):**
+Huber Regression hoạt động bằng cách sử dụng một hàm mất mát lai (hybrid loss function) kết hợp ưu điểm của Hồi quy Bình phương Tối thiểu (L2 loss) và Hồi quy Sai số Tuyệt đối Tối thiểu (L1 loss). Cụ thể, đối với các sai số (residual) nhỏ hơn một ngưỡng nhất định (gọi là `delta` hoặc `epsilon`), nó sử dụng hàm mất mát bình phương (giống OLS) để tận dụng tính hiệu quả của nó. Tuy nhiên, đối với các sai số lớn hơn ngưỡng `delta` này (thường là các điểm ngoại lai), nó chuyển sang sử dụng hàm mất mát tuyến tính (giống LAD/L1 loss). Điều này có nghĩa là, thay vì bình phương các sai số lớn làm chúng trở nên cực kỳ ảnh hưởng, Huber Regression chỉ phạt các sai số lớn một cách tuyến tính, giúp giảm đáng kể tác động của các điểm ngoại lai lên đường hồi quy cuối cùng. Tham số `delta` chính là yếu tố quyết định đâu là "sai số nhỏ" và đâu là "sai số lớn".
+
+**Ý nghĩa của thuật toán:**
+Ý nghĩa của Huber Regression nằm ở khả năng cân bằng giữa hiệu quả và tính mạnh mẽ. Nó mang lại một giải pháp thay thế linh hoạt cho OLS và LAD. Trong khi OLS hiệu quả khi không có ngoại lai nhưng dễ bị ảnh hưởng bởi chúng, và LAD rất mạnh mẽ với ngoại lai nhưng có thể kém hiệu quả hơn trong các trường hợp không có ngoại lai hoặc khi các sai số tuân theo phân phối chuẩn, thì Huber Regression cung cấp một sự điều chỉnh thông minh. Nó vẫn "chú ý" đến các sai số nhỏ theo cách của OLS để giữ được hiệu quả, đồng thời "bỏ qua" các ngoại lai quá mức bằng cách xử lý chúng theo cách của LAD, làm cho mô hình tổng thể ít bị lệch lạc hơn.
+
+**Kết quả đạt được sau khi dùng thuật toán:**
+Sau khi áp dụng Huber Regression, kết quả thu được là một mô hình hồi quy (ví dụ: một tập hợp các hệ số hồi quy) ít nhạy cảm hơn với các điểm ngoại lai trong tập dữ liệu. Điều này có nghĩa là đường hồi quy dự đoán sẽ không bị "kéo" quá mạnh về phía các điểm dữ liệu bất thường hoặc nhiễu. Các hệ số ước tính sẽ phản ánh tốt hơn xu hướng chung của đa số dữ liệu, thay vì bị bóp méo bởi một số ít quan sát cực đoan. Mô hình này sẽ tạo ra các dự đoán ổn định và đáng tin cậy hơn, đặc biệt trong các tình huống thực tế nơi dữ liệu thường không hoàn hảo.
+
+**Trường hợp dữ liệu nên áp dụng thuật toán:**
+Huber Regression nên được áp dụng trong các trường hợp dữ liệu sau:
+*   **Dữ liệu có chứa điểm ngoại lai (outliers):** Đây là trường hợp chính mà Huber Regression được thiết kế để giải quyết. Khi bạn nghi ngờ hoặc xác định được có các giá trị bất thường có thể làm sai lệch mô hình OLS truyền thống.
+*   **Khi OLS quá nhạy cảm:** Nếu việc sử dụng OLS cho kết quả không ổn định hoặc các hệ số thay đổi đáng kể chỉ vì một vài điểm dữ liệu, Huber Regression là một lựa chọn tốt.
+*   **Khi bạn muốn sự cân bằng giữa hiệu quả và tính mạnh mẽ:** Nếu bạn không muốn hoàn toàn bỏ qua các thông tin trong các sai số lớn như LAD có thể làm, nhưng cũng không muốn chúng chi phối mô hình như OLS.
+*   **Dữ liệu từ các quy trình đo lường có thể có lỗi:** Trong các lĩnh vực như kinh tế, tài chính, khoa học tự nhiên hoặc y tế, nơi các phép đo có thể không hoàn hảo hoặc có lỗi nhập liệu dẫn đến các giá trị cực đoan.

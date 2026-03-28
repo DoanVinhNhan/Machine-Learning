@@ -1,0 +1,14 @@
+**Mục tiêu của thuật toán:**
+Mục tiêu chính của OPTICS (Ordering Points To Identify the Clustering Structure) là khắc phục nhược điểm lớn nhất của thuật toán DBSCAN: khả năng phát hiện các cụm dữ liệu có mật độ khác nhau. Thay vì phân chia dữ liệu thành các cụm cứng nhắc ngay lập tức, OPTICS nhắm tới việc tạo ra một thứ tự sắp xếp các điểm dữ liệu (ordering) sao cho cấu trúc mật độ của tập dữ liệu được bộc lộ một cách trực quan và chi tiết nhất.
+
+**Cơ chế hoạt động của thuật toán (bằng ngôn ngữ tự nhiên):**
+Thuật toán hoạt động dựa trên việc duyệt qua các điểm dữ liệu và duy trì một thứ tự ưu tiên. Với mỗi điểm, OPTICS tính toán hai giá trị quan trọng: "Khoảng cách lõi" (Core-distance - khoảng cách tối thiểu để một điểm trở thành điểm lõi) và "Khoảng cách khả đạt" (Reachability-distance - khoảng cách từ một điểm đến một điểm lõi gần nhất). Thuật toán bắt đầu từ một điểm chưa được thăm, tính toán các khoảng cách này cho các điểm lân cận và đưa chúng vào một danh sách ưu tiên. Điểm có khoảng cách khả đạt nhỏ nhất trong danh sách sẽ được chọn để xử lý tiếp theo. Quá trình này tạo ra một chuỗi các điểm được sắp xếp sao cho các điểm gần nhau về mặt mật độ sẽ đứng cạnh nhau trong danh sách.
+
+**Ý nghĩa của thuật toán:**
+OPTICS mang ý nghĩa như một công cụ khám phá cấu trúc mật độ phân cấp. Nó không ép buộc mọi điểm dữ liệu phải thuộc về một cụm duy nhất với một tham số bán kính ($\epsilon$) cố định. Thay vào đó, nó cung cấp một cái nhìn toàn cảnh về cách các cụm hình thành, lồng ghép vào nhau hoặc tách biệt nhau dựa trên sự thay đổi khoảng cách. Điều này giúp nhà khoa học dữ liệu hiểu được bản chất phân tán của dữ liệu mà không cần thử sai quá nhiều lần với các tham số khoảng cách khác nhau.
+
+**Kết quả đạt được sau khi dùng thuật toán:**
+Kết quả quan trọng nhất của OPTICS không phải là các nhãn cụm (cluster labels) mà là một "Biểu đồ khả đạt" (Reachability Plot). Đây là một biểu đồ dạng thanh thể hiện khoảng cách khả đạt của từng điểm theo thứ tự đã sắp xếp. Trên biểu đồ này, các "thung lũng" (vùng có khoảng cách thấp) đại diện cho các cụm dữ liệu, trong khi các "đỉnh" (vùng có khoảng cách cao) đại diện cho điểm nhiễu hoặc điểm ngăn cách giữa các cụm. Từ biểu đồ này, người dùng có thể trích xuất các cụm ở bất kỳ mức độ mật độ nào bằng cách cắt một đường ngang theo ý muốn.
+
+**Trường hợp dữ liệu nên áp dụng thuật toán:**
+OPTICS đặc biệt hiệu quả khi áp dụng cho các tập dữ liệu có mật độ không đồng đều (các cụm dày đặc nằm gần các cụm thưa thớt). Nó cũng là lựa chọn ưu tiên khi dữ liệu có cấu trúc phân cấp (cụm nằm trong cụm) hoặc khi người phân tích không thể xác định được một giá trị bán kính lân cận ($\epsilon$) tối ưu duy nhất cho toàn bộ không gian dữ liệu. Ngoài ra, nó hoạt động tốt trong các bài toán cần lọc nhiễu mạnh và yêu cầu sự linh hoạt trong việc xác định ranh giới cụm sau khi đã xử lý xong dữ liệu.

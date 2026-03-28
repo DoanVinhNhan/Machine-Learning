@@ -1,0 +1,14 @@
+**Mục tiêu của thuật toán:**
+Mục tiêu chính của AdaBoost (Adaptive Boosting) là kết hợp nhiều mô hình dự báo yếu (Weak Learners) – thường là các cây quyết định cực kỳ đơn giản chỉ có một tầng (Decision Stumps) – để tạo thành một mô hình dự báo mạnh (Strong Learner) có độ chính xác cao. Thuật toán tập trung vào việc giảm sai số (bias) bằng cách huấn luyện các mô hình sau để sửa chữa những sai lầm của các mô hình trước đó.
+
+**Cơ chế hoạt động của thuật toán (bằng ngôn ngữ tự nhiên):**
+Thuật toán bắt đầu bằng việc gán cho mỗi điểm dữ liệu một trọng số bằng nhau. Trong vòng lặp đầu tiên, một cây quyết định đơn giản được huấn luyện. Sau đó, thuật toán kiểm tra những điểm dữ liệu nào bị dự báo sai; các điểm này sẽ được tăng trọng số, trong khi các điểm dự báo đúng sẽ bị giảm trọng số. Ở vòng lặp tiếp theo, cây quyết định mới sẽ ưu tiên tập trung vào việc học các điểm dữ liệu có trọng số cao (những điểm "khó" mà cây trước đã làm sai). Quá trình này lặp lại nhiều lần, mỗi cây mới được gán một "tiếng nói" (trọng số của mô hình) dựa trên độ chính xác của nó. Cuối cùng, kết quả dự báo được đưa ra bằng cách tổng hợp ý kiến của tất cả các cây theo trọng số tương ứng.
+
+**Ý nghĩa của thuật toán:**
+Cái tên "Adaptive" (Thích nghi) có nghĩa là các mô hình sau tự điều chỉnh để phù hợp với những phần dữ liệu phức tạp mà mô hình trước chưa xử lý được. AdaBoost mang ý nghĩa triết lý về việc "học từ sai lầm": nó không cố gắng xây dựng một mô hình hoàn hảo ngay lập tức mà xây dựng sự hoàn hảo từ việc tích lũy các cải tiến nhỏ. Đây là thuật toán tiên phong trong kỷ nguyên Ensemble Learning (Học kết hợp), đặt nền móng cho các phương pháp mạnh mẽ sau này như Gradient Boosting hay XGBoost.
+
+**Kết quả đạt được sau khi dùng thuật toán:**
+Sau khi áp dụng AdaBoost, ta thu được một mô hình tổng thể có khả năng phân loại hoặc dự báo với độ chính xác vượt trội so với các cây quyết định đơn lẻ. Mô hình này có khả năng tổng quát hóa tốt trên dữ liệu mới, giảm thiểu đáng kể hiện tượng Underfitting (Dưới khớp). Kết quả cuối cùng là một sự kết hợp thông minh, trong đó những mô hình con có hiệu suất tốt sẽ có ảnh hưởng lớn hơn đến quyết định cuối cùng so với những mô hình kém hơn.
+
+**Trường hợp dữ liệu nên áp dụng thuật toán:**
+AdaBoost hiệu quả nhất đối với dữ liệu dạng bảng (Tabular Data) trong các bài toán phân loại nhị phân (Binary Classification), ví dụ như dự đoán khách hàng rời bỏ dịch vụ, phát hiện giao dịch gian lận hoặc phân loại email rác. Tuy nhiên, do cơ chế tập trung vào các điểm lỗi, thuật toán này rất nhạy cảm với dữ liệu nhiễu (Noise) và các điểm dữ liệu ngoại lai (Outliers). Vì vậy, nó nên được áp dụng khi tập dữ liệu đã được làm sạch kỹ lưỡng và mục tiêu là tối ưu hóa độ chính xác từ các bộ phân loại đơn giản.

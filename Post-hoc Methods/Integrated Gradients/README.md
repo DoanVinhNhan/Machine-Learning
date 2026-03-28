@@ -1,0 +1,31 @@
+**Mục tiêu của thuật toán:**
+Mục tiêu chính của Integrated Gradients (IG) là giải thích dự đoán của một mô hình học sâu cho một *trường hợp dữ liệu cụ thể* bằng cách gán một "điểm đóng góp" (attribution score) cho mỗi tính năng đầu vào. Thuật toán giúp chúng ta hiểu được tính năng nào trong dữ liệu đầu vào có vai trò quan trọng và theo hướng nào (tăng hoặc giảm) đối với một dự đoán cụ thể của mô hình. Nó nhằm cung cấp một phương pháp giải thích nhất quán và thỏa mãn các thuộc tính toán học mong muốn (như tính nhạy cảm và tính đầy đủ).
+
+**Cơ chế hoạt động của thuật toán (bằng ngôn ngữ tự nhiên):**
+Hãy hình dung chúng ta muốn giải thích tại sao một mô hình nhận dạng hình ảnh lại dự đoán một bức ảnh là "mèo".
+1.  **Điểm cơ sở (Baseline):** Đầu tiên, chúng ta chọn một "điểm cơ sở" (baseline input) không mang thông tin, ví dụ như một bức ảnh hoàn toàn đen (tất cả các pixel có giá trị 0). Điểm cơ sở này đại diện cho trạng thái "không có gì" hoặc "không có tính năng nào".
+2.  **Đường nội suy (Interpolation Path):** Sau đó, chúng ta tạo ra một con đường ảo từ bức ảnh cơ sở (đen) đến bức ảnh thực tế của con mèo mà chúng ta muốn giải thích. Con đường này bao gồm nhiều bước nhỏ, mỗi bước là một phiên bản "hơi rõ hơn" của bức ảnh cơ sở, dần dần biến đổi thành bức ảnh con mèo thật.
+3.  **Tính toán độ dốc (Gradients):** Tại *mỗi bước* trên con đường này, chúng ta tính toán "độ dốc cục bộ" (gradient) của đầu ra dự đoán của mô hình (ví dụ: xác suất là mèo) so với giá trị của từng pixel trong bức ảnh ở bước đó. Độ dốc này cho biết mức độ nhạy cảm của dự đoán đối với sự thay đổi nhỏ của từng pixel tại thời điểm đó.
+4.  **Tích hợp (Integration):** Cuối cùng, thay vì chỉ xem xét độ dốc tại điểm cuối (bức ảnh mèo thật), Integrated Gradients thực hiện việc *tích lũy* hoặc *tổng hợp* các độ dốc từ tất cả các bước nhỏ dọc theo con đường nội suy. Việc tích hợp này giúp giải quyết vấn đề khi độ dốc cục bộ có thể bằng 0 ở các vùng bão hòa của mạng thần kinh, cho phép các tính năng quan trọng vẫn được gán điểm hợp lý.
+5.  **Điểm đóng góp (Attribution Scores):** Kết quả của quá trình tích hợp này là một điểm đóng góp cho mỗi pixel trong bức ảnh gốc. Điểm số dương cho thấy pixel đó đóng góp vào việc tăng xác suất "mèo", điểm số âm cho thấy nó đóng góp vào việc giảm xác suất, và giá trị tuyệt đối cao hơn cho thấy mức độ quan trọng lớn hơn.
+
+**Ý nghĩa của thuật toán:**
+Integrated Gradients mang ý nghĩa quan trọng trong việc tăng cường sự minh bạch và tin cậy của các mô hình học sâu. Nó cung cấp một cái nhìn sâu sắc về "lý do tại sao" mô hình đưa ra một quyết định cụ thể, giúp người dùng và nhà phát triển:
+*   **Hiểu và tin tưởng mô hình:** Bằng cách hiển thị các tính năng quan trọng, IG giúp người dùng hiểu cách mô hình "suy nghĩ" và có thêm niềm tin vào các dự đoán của nó, đặc biệt trong các lĩnh vực nhạy cảm như y tế hay tài chính.
+*   **Gỡ lỗi và cải thiện mô hình:** Nếu mô hình đang dựa vào các tính năng không phù hợp hoặc "nhiễu" để đưa ra dự đoán, IG có thể giúp xác định điều này, từ đó dẫn đến việc tinh chỉnh dữ liệu hoặc kiến trúc mô hình.
+*   **Phát hiện sai lệch (Bias):** Có thể dùng IG để kiểm tra xem mô hình có đang dựa vào các tính năng liên quan đến sai lệch (ví dụ: giới tính, chủng tộc) thay vì các tính năng thực sự liên quan đến nhiệm vụ chính hay không.
+*   **Thỏa mãn các nguyên tắc giải thích:** IG được thiết kế để thỏa mãn hai nguyên tắc cơ bản của việc phân bổ đóng góp: "Sensitivity" (nếu thay đổi một tính năng làm thay đổi đầu ra, nó phải có độ dốc khác 0) và "Completeness" (tổng các điểm đóng góp của tất cả các tính năng phải bằng sự khác biệt giữa đầu ra dự đoán và đầu ra của điểm cơ sở).
+
+**Kết quả đạt được sau khi dùng thuật toán:**
+Sau khi áp dụng Integrated Gradients, chúng ta sẽ nhận được một tập hợp các giá trị số, mỗi giá trị tương ứng với một tính năng đầu vào của trường hợp dữ liệu được giải thích.
+*   **Bản đồ đóng góp (Attribution Map):** Đối với dữ liệu hình ảnh, kết quả thường được biểu diễn dưới dạng bản đồ nhiệt (heatmap) hoặc lớp phủ (overlay) trên hình ảnh gốc, làm nổi bật các vùng hoặc pixel quan trọng nhất đối với dự đoán của mô hình. Các vùng màu nóng thường chỉ ra các pixel có đóng góp dương cao, trong khi màu lạnh có thể chỉ ra đóng góp âm.
+*   **Điểm đóng góp theo chiều (Directional Attribution Scores):** Mỗi tính năng sẽ có một điểm số có thể là dương hoặc âm. Điểm dương cho thấy tính năng đó đóng góp vào việc *tăng* xác suất của lớp được dự đoán, trong khi điểm âm cho thấy nó đóng góp vào việc *giảm* xác suất.
+*   **Tuân thủ tính đầy đủ (Completeness):** Tổng của tất cả các điểm đóng góp cho các tính năng đầu vào sẽ bằng hiệu số giữa giá trị đầu ra của mô hình tại đầu vào thực tế và giá trị đầu ra của mô hình tại điểm cơ sở. Đây là một thuộc tính quan trọng giúp định lượng tổng thể sự đóng góp.
+
+**Trường hợp dữ liệu nên áp dụng thuật toán:**
+Integrated Gradients phù hợp nhất để áp dụng trong các trường hợp sau:
+*   **Mô hình học sâu:** Đặc biệt là các mạng nơ-ron sâu (Deep Neural Networks) có tính chất phi tuyến phức tạp, nơi các phương pháp dựa trên độ dốc đơn giản có thể không cung cấp giải thích chính xác do vấn đề bão hòa gradient.
+*   **Giải thích từng trường hợp cụ thể (Instance-level explanations):** Khi bạn cần hiểu *tại sao* mô hình đưa ra một dự đoán cụ thể cho *một mẫu dữ liệu duy nhất*, thay vì hiểu hoạt động tổng thể của mô hình.
+*   **Dữ liệu có tương tác phức tạp:** Phù hợp cho dữ liệu hình ảnh (pixels), văn bản (embeddings của từ), và dữ liệu bảng có nhiều tính năng tương tác phức tạp mà các mô hình tuyến tính không thể nắm bắt được.
+*   **Khi yêu cầu sự tin cậy và minh bạch cao:** Trong các lĩnh vực như y tế (chẩn đoán bệnh dựa trên hình ảnh), tài chính (quyết định cho vay), hoặc xe tự hành, việc giải thích "lý do tại sao" mô hình quyết định là vô cùng quan trọng để xây dựng niềm tin và tuân thủ các quy định.
+*   **Khi mô hình là khả vi (Differentiable):** IG yêu cầu tính toán độ dốc, do đó mô hình hoặc ít nhất là phần tử cần giải thích của nó phải khả vi.
